@@ -7,7 +7,7 @@ This repository contains the source code, patient-level data splits, evaluation 
 > *New Horizon College of Engineering, Bengaluru / Visvesvaraya Technological University, Belagavi, Karnataka, India*
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![DOI](https://img.shields.io/badge/Zenodo-DOI%20Pending-blue.svg)](#citation)
+[![DOI](https://zenodo.org/badge/github/1484455544.svg)](https://doi.org/10.5281/zenodo.24860307)
 
 ---
 
@@ -141,7 +141,7 @@ If you use this code, patient splits, or evaluation scripts in your research, pl
   author  = {Rao, Supriya B and D'Souza, Sonia Maria},
   journal = {Submitted to MDPI},
   year    = {2026},
-  doi     = {[![DOI](https://zenodo.org/badge/github/1484455544.svg)](https://doi.org/10.5281/zenodo.24860307)}
+  doi     = {10.5281/zenodo.24860307}
 }
 ```
 
