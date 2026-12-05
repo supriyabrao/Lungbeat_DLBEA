@@ -70,7 +70,7 @@ This produces predictions but does not measure accuracy on the asthma dataset. F
 - Review boundary MAE and false-positive counts alongside F1. Better recall alone is not sufficient.
 - If the new test set is small, obtain an external cohort or a second independent annotated dataset before publication.
 
-## Research positioning (do not claim novelty without a dedicated review)
+## Research positioning
 
 Related work already includes:
 
