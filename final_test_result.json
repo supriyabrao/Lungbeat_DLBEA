@@ -1,0 +1,149 @@
+{
+  "system": "LungBeat DLBEA Final Multi-Specialist Classifier",
+  "version": "probability_calibration_v2",
+  "device": "cpu",
+  "input": {
+    "wav": "C:\\Users\\supri\\Desktop\\obstructive_a\\LungBeat_DLBEA\\datasets\\arce_candidates\\H002_L1\\candidate_0000.wav",
+    "neoplastic_image": null
+  },
+  "branches": {
+    "obstructive": {
+      "model": "CNN-BiLSTM",
+      "classes": [
+        "Healthy",
+        "Asthma",
+        "COPD"
+      ],
+      "probabilities_percent": {
+        "Healthy": 1.2051,
+        "Asthma": 19.4879,
+        "COPD": 79.3069
+      },
+      "prediction": "COPD",
+      "probability_percent": 79.3069,
+      "calibrated": true,
+      "calibration_method": "Temperature Scaling",
+      "raw_probabilities_percent": {
+        "Healthy": 0.4689,
+        "Asthma": 14.8358,
+        "COPD": 84.6953
+      },
+      "temperature": 1.241167,
+      "feature_shape": [
+        128,
+        128
+      ]
+    },
+    "pleural": {
+      "model": "ResNet18",
+      "specialist": "Pleural ResNet18",
+      "classes": [
+        "Normal",
+        "Pleural_abnormality"
+      ],
+      "prediction": "Pleural_abnormality",
+      "probabilities": {
+        "Normal": 14.9548,
+        "Pleural_abnormality": 85.0452
+      },
+      "probabilities_percent": {
+        "Normal": 14.9548,
+        "Pleural_abnormality": 85.0452
+      },
+      "confidence_percent": 85.0452,
+      "probability_percent": 85.0452,
+      "raw_probabilities": {
+        "Normal": 20.3665,
+        "Pleural_abnormality": 79.6335
+      },
+      "raw_probabilities_percent": {
+        "Normal": 20.3665,
+        "Pleural_abnormality": 79.6335
+      },
+      "calibrated": true,
+      "calibration_method": "Temperature Scaling",
+      "temperature": 0.7844823598861694,
+      "feature_shape": [
+        128,
+        63
+      ]
+    },
+    "restrictive_ild": {
+      "model": "Custom ResNet18",
+      "classes": [
+        "Healthy",
+        "ILD"
+      ],
+      "probabilities_percent": {
+        "Healthy": 6.4934,
+        "ILD": 93.5066
+      },
+      "prediction": "ILD",
+      "probability_percent": 93.5066,
+      "calibrated": false,
+      "calibration_method": "None",
+      "feature_shape": [
+        64,
+        126
+      ],
+      "ensemble": "5-fold mean probability",
+      "fold_count": 5
+    },
+    "vascular": {
+      "model": "ResNet18",
+      "classes": [
+        "Healthy",
+        "Pulmonary_Hypertension"
+      ],
+      "probabilities_percent": {
+        "Healthy": 0.0194,
+        "Pulmonary_Hypertension": 99.9806
+      },
+      "prediction": "Pulmonary_Hypertension",
+      "probability_percent": 99.9806,
+      "calibrated": true,
+      "calibration_method": "Temperature Scaling",
+      "raw_probabilities_percent": {
+        "Healthy": 0.0199,
+        "Pulmonary_Hypertension": 99.9801
+      },
+      "temperature": 0.99716,
+      "feature_shape": [
+        128,
+        37
+      ],
+      "source_samples_used": 2312
+    },
+    "infectious": {
+      "model": "CNN",
+      "classes": [
+        "Healthy",
+        "Pneumonia",
+        "COVID-19"
+      ],
+      "probabilities_percent": {
+        "Healthy": 0.0993,
+        "Pneumonia": 0.2863,
+        "COVID-19": 99.6143
+      },
+      "prediction": "COVID-19",
+      "probability_percent": 99.6143,
+      "calibrated": true,
+      "calibration_method": "Temperature Scaling",
+      "raw_probabilities_percent": {
+        "Healthy": 0.0996,
+        "Pneumonia": 0.2871,
+        "COVID-19": 99.6132
+      },
+      "temperature": 0.999534,
+      "feature_shape": [
+        128,
+        626
+      ]
+    },
+    "neoplastic": {
+      "status": "NOT_RUN",
+      "reason": "Neoplastic specialist requires a CSI image."
+    }
+  }
+}

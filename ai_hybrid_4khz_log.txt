@@ -1,0 +1,48 @@
+features: 100/1211
+features: 200/1211
+features: 300/1211
+features: 400/1211
+features: 500/1211
+features: 600/1211
+features: 700/1211
+features: 800/1211
+features: 900/1211
+features: 1000/1211
+features: 1100/1211
+features: 1200/1211
+
+Classes (recordings / patients):
+  Bronchial: 104 / 21
+  asthma: 288 / 58
+  copd: 401 / 51
+  healthy: 133 / 27
+  pneumonia: 285 / 48
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+seed 5 done
+seed 6 done
+seed 7 done
+
+Recording-level balanced accuracy / macro-F1, patient-wise CV (mean +/- sd over seeds):
+  fixed_1s         0.757+/-0.006   0.775+/-0.006
+  whole_recording  0.741+/-0.013   0.750+/-0.012
+  dense_stats      0.751+/-0.008   0.762+/-0.008
+  unsup_boaw       0.651+/-0.012   0.650+/-0.012
+  hybrid           0.753+/-0.009   0.763+/-0.008
+  rl_select        0.645+/-0.016   0.660+/-0.015
+  (chance = 0.200)
+
+Patient-cluster bootstrap, balanced-accuracy difference (seed 0):
+  dense_stats - fixed_1s: -0.006  95% CI [-0.030, +0.021]
+  dense_stats - whole_recording: +0.010  95% CI [-0.013, +0.034]
+  unsup_boaw - fixed_1s: -0.106  95% CI [-0.134, -0.077]  <- excludes 0
+  unsup_boaw - whole_recording: -0.090  95% CI [-0.117, -0.064]  <- excludes 0
+  hybrid - fixed_1s: -0.004  95% CI [-0.027, +0.024]
+  hybrid - whole_recording: +0.012  95% CI [-0.010, +0.035]
+  rl_select - fixed_1s: -0.112  95% CI [-0.148, -0.078]  <- excludes 0
+  rl_select - whole_recording: -0.096  95% CI [-0.132, -0.061]  <- excludes 0
+
+Saved to C:\Users\supri\Desktop\obstructive_a\LungBeat_DLBEA\ai_hybrid_4khz_out

@@ -1,0 +1,179 @@
+"""
+============================================================
+Universal Lung Beat Feature Extractor
+
+Extracts 42 acoustic descriptors from ANY folder
+containing respiratory cycle WAV files.
+
+Author : Supriya Rao
+============================================================
+"""
+
+import librosa
+import numpy as np
+import pandas as pd
+
+from pathlib import Path
+from scipy.stats import skew, kurtosis
+from tqdm import tqdm
+
+from config import *
+
+# ============================================================
+# CHANGE THESE ONLY
+# ============================================================
+
+INPUT_FOLDER = DATASET_DIR / "hard_negative_beats"
+
+OUTPUT_CSV = (
+    DATASET_DIR /
+    "hard_negative_features.csv"
+)
+
+TARGET_SR = 16000
+
+# ============================================================
+
+def spectral_entropy(audio):
+
+    spectrum = np.abs(np.fft.rfft(audio))
+
+    spectrum += 1e-12
+
+    spectrum /= np.sum(spectrum)
+
+    return -np.sum(
+        spectrum * np.log2(spectrum)
+    )
+
+
+def extract_features(audio, sr):
+
+    feat = {}
+
+    feat["duration"] = len(audio)/sr
+    feat["mean"] = np.mean(audio)
+    feat["std"] = np.std(audio)
+    feat["rms"] = np.sqrt(np.mean(audio**2))
+    feat["energy"] = np.sum(audio**2)
+    feat["peak"] = np.max(np.abs(audio))
+
+    feat["crest_factor"] = (
+        feat["peak"] /
+        (feat["rms"] + 1e-12)
+    )
+
+    feat["zcr"] = np.mean(
+        librosa.feature.zero_crossing_rate(audio)
+    )
+
+    feat["skewness"] = skew(audio)
+
+    feat["kurtosis"] = kurtosis(audio)
+
+    feat["centroid"] = np.mean(
+        librosa.feature.spectral_centroid(
+            y=audio,
+            sr=sr
+        )
+    )
+
+    feat["bandwidth"] = np.mean(
+        librosa.feature.spectral_bandwidth(
+            y=audio,
+            sr=sr
+        )
+    )
+
+    feat["rolloff"] = np.mean(
+        librosa.feature.spectral_rolloff(
+            y=audio,
+            sr=sr
+        )
+    )
+
+    feat["flatness"] = np.mean(
+        librosa.feature.spectral_flatness(
+            y=audio
+        )
+    )
+
+    feat["contrast"] = np.mean(
+        librosa.feature.spectral_contrast(
+            y=audio,
+            sr=sr
+        )
+    )
+
+    feat["entropy"] = spectral_entropy(audio)
+
+    mfcc = librosa.feature.mfcc(
+        y=audio,
+        sr=sr,
+        n_mfcc=13
+    )
+
+    for i in range(13):
+
+        feat[f"mfcc_mean_{i+1}"] = np.mean(mfcc[i])
+
+        feat[f"mfcc_std_{i+1}"] = np.std(mfcc[i])
+
+    return feat
+
+
+# ============================================================
+
+records = []
+
+wav_files = sorted(
+    INPUT_FOLDER.glob("*.wav")
+)
+
+print("="*60)
+print("Universal Feature Extractor")
+print("="*60)
+
+print()
+
+print("Input Folder")
+
+print(INPUT_FOLDER)
+
+print()
+
+print("Files :", len(wav_files))
+
+for wav in tqdm(wav_files):
+
+    audio, sr = librosa.load(
+        wav,
+        sr=TARGET_SR,
+        mono=True
+    )
+
+    feat = extract_features(
+        audio,
+        sr
+    )
+
+    feat["file"] = wav.name
+
+    records.append(feat)
+
+df = pd.DataFrame(records)
+
+df.to_csv(
+    OUTPUT_CSV,
+    index=False
+)
+
+print()
+
+print("Saved")
+
+print(OUTPUT_CSV)
+
+print()
+
+print(df.head())
