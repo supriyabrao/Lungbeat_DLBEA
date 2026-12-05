@@ -1,0 +1,216 @@
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_fair_eval
+scorecard modified: 2026-10-25 13:19
+run_settings: swept=False sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 1.2, 'ext_max_sec': 2.0, 'ext_drop_db': 14.0, 'ext_end_extra_sec': 0.0, 'pm_scale': 1.2}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6318 | F1@0.5=0.3106 | prec@0.5=0.3182 | recall@0.5=0.3034 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.2745 | med|end_err|s=0.8255
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6606 | F1@0.5=0.3531 | prec@0.5=0.407 | recall@0.5=0.3118 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.841
+  algorithm=ARCE_HS3 | F1@0.3=0.725 | F1@0.5=0.4035 | prec@0.5=0.4133 | recall@0.5=0.3941 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.284 | med|end_err|s=0.763
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+  algorithm=Fixed_tuned_constrained | F1@0.3=0.8248 | F1@0.5=0.582 | prec@0.5=0.5603 | recall@0.5=0.6055 | segs_per_cycle=1.081 | count_MAE=2.19 | within_1_cycle_%=39.96 | med|start_err|s=0.649 | med|end_err|s=0.654
+  algorithm=Fixed_tuned_free | F1@0.3=0.774 | F1@0.5=0.6376 | prec@0.5=0.5471 | recall@0.5=0.7638 | segs_per_cycle=1.396 | count_MAE=3.498 | within_1_cycle_%=18.53 | med|start_err|s=0.587 | med|end_err|s=0.549
+  algorithm=Fixed_period_matched | F1@0.3=0.7673 | F1@0.5=0.5159 | prec@0.5=0.5006 | recall@0.5=0.5322 | segs_per_cycle=1.063 | count_MAE=2.46 | within_1_cycle_%=61.61 | med|start_err|s=0.693 | med|end_err|s=0.693
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4917 | delta_A_minus_B=0.2333 | delta_CI95_low=0.1832 | delta_CI95_high=0.2748 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.8248 | delta_A_minus_B=-0.09984 | delta_CI95_low=-0.1304 | delta_CI95_high=-0.06891 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.774 | delta_A_minus_B=-0.04904 | delta_CI95_low=-0.0856 | delta_CI95_high=-0.01429 | fraction_boot_delta_gt_0=0.0035 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.7673 | delta_A_minus_B=-0.04234 | delta_CI95_low=-0.0965 | delta_CI95_high=0.01436 | fraction_boot_delta_gt_0=0.0695 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.5404 | delta_A_minus_B=0.1846 | delta_CI95_low=0.1552 | delta_CI95_high=0.2111 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4251 | delta_A_minus_B=0.2999 | delta_CI95_low=0.2513 | delta_CI95_high=0.3627 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4246 | delta_A_minus_B=0.3004 | delta_CI95_low=0.2336 | delta_CI95_high=0.3625 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.3989 | delta_A_minus_B=0.004562 | delta_CI95_low=-0.04068 | delta_CI95_high=0.04901 | fraction_boot_delta_gt_0=0.5755 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.582 | delta_A_minus_B=-0.1785 | delta_CI95_low=-0.2399 | delta_CI95_high=-0.1167 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.6376 | delta_A_minus_B=-0.2341 | delta_CI95_low=-0.291 | delta_CI95_high=-0.1752 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.5159 | delta_A_minus_B=-0.1124 | delta_CI95_low=-0.1841 | delta_CI95_high=-0.03281 | fraction_boot_delta_gt_0=0.0035 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.2489 | delta_A_minus_B=0.1546 | delta_CI95_low=0.1273 | delta_CI95_high=0.1825 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.1798 | delta_A_minus_B=0.2237 | delta_CI95_low=0.1789 | delta_CI95_high=0.2789 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.1896 | delta_A_minus_B=0.2139 | delta_CI95_low=0.1675 | delta_CI95_high=0.2577 | fraction_boot_delta_gt_0=1 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS3_rescue_extend
+scorecard modified: 2026-10-23 23:59
+run_settings: swept=False sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 0.8, 'ext_max_sec': 0.5, 'ext_drop_db': 8.0, 'ext_end_extra_sec': 0.0}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6371 | F1@0.5=0.3027 | prec@0.5=0.2871 | recall@0.5=0.3201 | segs_per_cycle=1.115 | count_MAE=2.429 | within_1_cycle_%=38.39 | med|start_err|s=0.2755 | med|end_err|s=0.7985
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6085 | F1@0.5=0.2795 | prec@0.5=0.3221 | recall@0.5=0.2468 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2442 | med|end_err|s=0.9048
+  algorithm=ARCE_HS3 | F1@0.3=0.6976 | F1@0.5=0.3347 | prec@0.5=0.3174 | recall@0.5=0.3539 | segs_per_cycle=1.115 | count_MAE=2.429 | within_1_cycle_%=38.39 | med|start_err|s=0.284 | med|end_err|s=0.7805
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.4917 | delta_A_minus_B=0.2059 | delta_CI95_low=0.1653 | delta_CI95_high=0.2393 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.5404 | delta_A_minus_B=0.1572 | delta_CI95_low=0.1231 | delta_CI95_high=0.1905 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.4251 | delta_A_minus_B=0.2725 | delta_CI95_low=0.2193 | delta_CI95_high=0.342 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6371 | micro_F1_B=0.5404 | delta_A_minus_B=0.0967 | delta_CI95_low=0.06687 | delta_CI95_high=0.1314 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6085 | micro_F1_B=0.5404 | delta_A_minus_B=0.06814 | delta_CI95_low=0.04672 | delta_CI95_high=0.09024 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.6371 | delta_A_minus_B=0.06054 | delta_CI95_low=0.04371 | delta_CI95_high=0.0786 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.6085 | delta_A_minus_B=0.08911 | delta_CI95_low=0.0568 | delta_CI95_high=0.1259 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.6976 | micro_F1_B=0.4246 | delta_A_minus_B=0.273 | delta_CI95_low=0.2186 | delta_CI95_high=0.3255 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.3989 | delta_A_minus_B=-0.06428 | delta_CI95_low=-0.1068 | delta_CI95_high=-0.02264 | fraction_boot_delta_gt_0=0.0015 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.2489 | delta_A_minus_B=0.08579 | delta_CI95_low=0.05654 | delta_CI95_high=0.1161 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.1798 | delta_A_minus_B=0.1549 | delta_CI95_low=0.1032 | delta_CI95_high=0.2182 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3027 | micro_F1_B=0.2489 | delta_A_minus_B=0.05385 | delta_CI95_low=0.02844 | delta_CI95_high=0.08199 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.2795 | micro_F1_B=0.2489 | delta_A_minus_B=0.03061 | delta_CI95_low=0.02288 | delta_CI95_high=0.03841 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.3027 | delta_A_minus_B=0.03194 | delta_CI95_low=0.02344 | delta_CI95_high=0.04065 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.2795 | delta_A_minus_B=0.05518 | delta_CI95_low=0.03006 | delta_CI95_high=0.08355 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.3347 | micro_F1_B=0.1896 | delta_A_minus_B=0.145 | delta_CI95_low=0.09837 | delta_CI95_high=0.1881 | fraction_boot_delta_gt_0=1 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS3_sweep
+scorecard modified: 2026-10-23 23:49
+run_settings: swept=True sha=7e4d0bf0bb5d hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'ext_max_sec': 1.0, 'ext_drop_db': 10.0}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6371 | F1@0.5=0.3027 | prec@0.5=0.2871 | recall@0.5=0.3201 | segs_per_cycle=1.115 | count_MAE=2.429 | within_1_cycle_%=38.39 | med|start_err|s=0.2755 | med|end_err|s=0.7985
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6358 | F1@0.5=0.3032 | prec@0.5=0.3494 | recall@0.5=0.2677 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.254 | med|end_err|s=0.87
+  algorithm=ARCE_HS3 | F1@0.3=0.7137 | F1@0.5=0.352 | prec@0.5=0.3338 | recall@0.5=0.3723 | segs_per_cycle=1.115 | count_MAE=2.429 | within_1_cycle_%=38.39 | med|start_err|s=0.2885 | med|end_err|s=0.7585
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.4917 | delta_A_minus_B=0.222 | delta_CI95_low=0.1801 | delta_CI95_high=0.2566 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.5404 | delta_A_minus_B=0.1734 | delta_CI95_low=0.1398 | delta_CI95_high=0.2055 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.4251 | delta_A_minus_B=0.2886 | delta_CI95_low=0.2374 | delta_CI95_high=0.357 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6371 | micro_F1_B=0.5404 | delta_A_minus_B=0.0967 | delta_CI95_low=0.06687 | delta_CI95_high=0.1314 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6358 | micro_F1_B=0.5404 | delta_A_minus_B=0.09546 | delta_CI95_low=0.07017 | delta_CI95_high=0.1226 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.6371 | delta_A_minus_B=0.07667 | delta_CI95_low=0.05755 | delta_CI95_high=0.09618 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.6358 | delta_A_minus_B=0.0779 | delta_CI95_low=0.04302 | delta_CI95_high=0.1175 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.7137 | micro_F1_B=0.4246 | delta_A_minus_B=0.2892 | delta_CI95_low=0.2332 | delta_CI95_high=0.3423 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.3989 | delta_A_minus_B=-0.04694 | delta_CI95_low=-0.09055 | delta_CI95_high=-0.003913 | fraction_boot_delta_gt_0=0.017 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.2489 | delta_A_minus_B=0.1031 | delta_CI95_low=0.07292 | delta_CI95_high=0.1346 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.1798 | delta_A_minus_B=0.1722 | delta_CI95_low=0.1221 | delta_CI95_high=0.2354 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3027 | micro_F1_B=0.2489 | delta_A_minus_B=0.05385 | delta_CI95_low=0.02844 | delta_CI95_high=0.08199 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3032 | micro_F1_B=0.2489 | delta_A_minus_B=0.05429 | delta_CI95_low=0.04168 | delta_CI95_high=0.06754 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.3027 | delta_A_minus_B=0.04929 | delta_CI95_low=0.03706 | delta_CI95_high=0.06249 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.3032 | delta_A_minus_B=0.04884 | delta_CI95_low=0.02357 | delta_CI95_high=0.07783 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.352 | micro_F1_B=0.1896 | delta_A_minus_B=0.1624 | delta_CI95_low=0.1141 | delta_CI95_high=0.2074 | fraction_boot_delta_gt_0=1 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS3_sweep2
+scorecard modified: 2026-10-24 00:04
+run_settings: swept=True sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 1.2, 'ext_max_sec': 2.0, 'ext_drop_db': 14.0, 'ext_end_extra_sec': 0.0}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6318 | F1@0.5=0.3106 | prec@0.5=0.3182 | recall@0.5=0.3034 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.2745 | med|end_err|s=0.8255
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6606 | F1@0.5=0.3531 | prec@0.5=0.407 | recall@0.5=0.3118 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.841
+  algorithm=ARCE_HS3 | F1@0.3=0.725 | F1@0.5=0.4035 | prec@0.5=0.4133 | recall@0.5=0.3941 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.284 | med|end_err|s=0.763
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4917 | delta_A_minus_B=0.2333 | delta_CI95_low=0.1832 | delta_CI95_high=0.2748 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.5404 | delta_A_minus_B=0.1846 | delta_CI95_low=0.1552 | delta_CI95_high=0.2111 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4251 | delta_A_minus_B=0.2999 | delta_CI95_low=0.2513 | delta_CI95_high=0.3627 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6318 | micro_F1_B=0.5404 | delta_A_minus_B=0.0914 | delta_CI95_low=0.06929 | delta_CI95_high=0.1162 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6606 | micro_F1_B=0.5404 | delta_A_minus_B=0.1202 | delta_CI95_low=0.09148 | delta_CI95_high=0.1505 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.6318 | delta_A_minus_B=0.09321 | delta_CI95_low=0.07182 | delta_CI95_high=0.1145 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.6606 | delta_A_minus_B=0.06437 | delta_CI95_low=0.03812 | delta_CI95_high=0.09262 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4246 | delta_A_minus_B=0.3004 | delta_CI95_low=0.2336 | delta_CI95_high=0.3625 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.3989 | delta_A_minus_B=0.004562 | delta_CI95_low=-0.04068 | delta_CI95_high=0.04901 | fraction_boot_delta_gt_0=0.5755 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.2489 | delta_A_minus_B=0.1546 | delta_CI95_low=0.1273 | delta_CI95_high=0.1825 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_frozen | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.1798 | delta_A_minus_B=0.2237 | delta_CI95_low=0.1789 | delta_CI95_high=0.2789 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_rescue | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3106 | micro_F1_B=0.2489 | delta_A_minus_B=0.06174 | delta_CI95_low=0.03833 | delta_CI95_high=0.08659 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3_extend | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3531 | micro_F1_B=0.2489 | delta_A_minus_B=0.1042 | delta_CI95_low=0.08337 | delta_CI95_high=0.125 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_rescue | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.3106 | delta_A_minus_B=0.09289 | delta_CI95_low=0.07377 | delta_CI95_high=0.1123 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_HS3_extend | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.3531 | delta_A_minus_B=0.05042 | delta_CI95_low=0.02577 | delta_CI95_high=0.07539 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=ARCE_valley_final | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.1896 | delta_A_minus_B=0.2139 | delta_CI95_low=0.1675 | delta_CI95_high=0.2577 | fraction_boot_delta_gt_0=1 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS4_refine
+scorecard modified: 2026-10-24 00:21
+run_settings: swept=False sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 1.2, 'ext_max_sec': 2.0, 'ext_drop_db': 14.0, 'ext_end_extra_sec': 0.0, 'do_rhythm': True, 'rhythm_tol': 0.35, 'do_split_merge': True, 'split_ratio': 1.8, 'do_snap': True, 'snap_win_sec': 0.5}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6318 | F1@0.5=0.3106 | prec@0.5=0.3182 | recall@0.5=0.3034 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.2745 | med|end_err|s=0.8255
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6606 | F1@0.5=0.3531 | prec@0.5=0.407 | recall@0.5=0.3118 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.841
+  algorithm=ARCE_HS3 | F1@0.3=0.725 | F1@0.5=0.4035 | prec@0.5=0.4133 | recall@0.5=0.3941 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.284 | med|end_err|s=0.763
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+  algorithm=ARCE_HS4 | F1@0.3=0.6988 | F1@0.5=0.3977 | prec@0.5=0.4112 | recall@0.5=0.3851 | segs_per_cycle=0.9366 | count_MAE=2.328 | within_1_cycle_%=55.8 | med|start_err|s=0.2425 | med|end_err|s=0.7335
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS4 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.6988 | micro_F1_B=0.725 | delta_A_minus_B=-0.02618 | delta_CI95_low=-0.06335 | delta_CI95_high=0.007759 | fraction_boot_delta_gt_0=0.087 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS4 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.6988 | micro_F1_B=0.4917 | delta_A_minus_B=0.2071 | delta_CI95_low=0.148 | delta_CI95_high=0.2639 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS4 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.6988 | micro_F1_B=0.5404 | delta_A_minus_B=0.1584 | delta_CI95_low=0.1054 | delta_CI95_high=0.2035 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.4917 | delta_A_minus_B=0.2333 | delta_CI95_low=0.1832 | delta_CI95_high=0.2748 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS4 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.3977 | micro_F1_B=0.4035 | delta_A_minus_B=-0.005751 | delta_CI95_low=-0.04214 | delta_CI95_high=0.02768 | fraction_boot_delta_gt_0=0.3945 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS4 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.3977 | micro_F1_B=0.3989 | delta_A_minus_B=-0.001189 | delta_CI95_low=-0.05221 | delta_CI95_high=0.0473 | fraction_boot_delta_gt_0=0.48 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS4 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.3977 | micro_F1_B=0.2489 | delta_A_minus_B=0.1489 | delta_CI95_low=0.1034 | delta_CI95_high=0.1911 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.3989 | delta_A_minus_B=0.004562 | delta_CI95_low=-0.04068 | delta_CI95_high=0.04901 | fraction_boot_delta_gt_0=0.5755 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS5
+scorecard modified: 2026-10-25 13:43
+run_settings: swept=False sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 1.2, 'ext_max_sec': 2.0, 'ext_drop_db': 14.0, 'ext_end_extra_sec': 0.0, 'pm_scale': 1.2, 'anchor_min': 1, 'gap_fill': 2.5, 'period_mode': 'fixed3', 'period_scale': 1.0, 'edge_snap_sec': 2.0}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6318 | F1@0.5=0.3106 | prec@0.5=0.3182 | recall@0.5=0.3034 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.2745 | med|end_err|s=0.8255
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6606 | F1@0.5=0.3531 | prec@0.5=0.407 | recall@0.5=0.3118 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.841
+  algorithm=ARCE_HS3 | F1@0.3=0.725 | F1@0.5=0.4035 | prec@0.5=0.4133 | recall@0.5=0.3941 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.284 | med|end_err|s=0.763
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+  algorithm=Fixed_tuned_constrained | F1@0.3=0.8248 | F1@0.5=0.582 | prec@0.5=0.5603 | recall@0.5=0.6055 | segs_per_cycle=1.081 | count_MAE=2.19 | within_1_cycle_%=39.96 | med|start_err|s=0.649 | med|end_err|s=0.654
+  algorithm=Fixed_tuned_free | F1@0.3=0.774 | F1@0.5=0.6376 | prec@0.5=0.5471 | recall@0.5=0.7638 | segs_per_cycle=1.396 | count_MAE=3.498 | within_1_cycle_%=18.53 | med|start_err|s=0.587 | med|end_err|s=0.549
+  algorithm=Fixed_period_matched | F1@0.3=0.7673 | F1@0.5=0.5159 | prec@0.5=0.5006 | recall@0.5=0.5322 | segs_per_cycle=1.063 | count_MAE=2.46 | within_1_cycle_%=61.61 | med|start_err|s=0.693 | med|end_err|s=0.693
+  algorithm=ARCE_HS5 | F1@0.3=0.7748 | F1@0.5=0.5467 | prec@0.5=0.5631 | recall@0.5=0.5312 | segs_per_cycle=0.9434 | count_MAE=2.393 | within_1_cycle_%=41.29 | med|start_err|s=0.6671 | med|end_err|s=0.7007
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.8248 | delta_A_minus_B=-0.04997 | delta_CI95_low=-0.0732 | delta_CI95_high=-0.02623 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.774 | delta_A_minus_B=0.0008315 | delta_CI95_low=-0.04431 | delta_CI95_high=0.03869 | fraction_boot_delta_gt_0=0.522 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.7673 | delta_A_minus_B=0.007523 | delta_CI95_low=-0.05 | delta_CI95_high=0.06869 | fraction_boot_delta_gt_0=0.5595 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.4917 | delta_A_minus_B=0.2831 | delta_CI95_low=0.2266 | delta_CI95_high=0.3276 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.725 | delta_A_minus_B=0.04987 | delta_CI95_low=0.02745 | delta_CI95_high=0.07198 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.5404 | delta_A_minus_B=0.2345 | delta_CI95_low=0.1982 | delta_CI95_high=0.2652 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.725 | micro_F1_B=0.8248 | delta_A_minus_B=-0.09984 | delta_CI95_low=-0.1304 | delta_CI95_high=-0.06891 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.582 | delta_A_minus_B=-0.03534 | delta_CI95_low=-0.06376 | delta_CI95_high=-0.006192 | fraction_boot_delta_gt_0=0.0085 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.6376 | delta_A_minus_B=-0.09088 | delta_CI95_low=-0.1301 | delta_CI95_high=-0.05675 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.5159 | delta_A_minus_B=0.03078 | delta_CI95_low=-0.02919 | delta_CI95_high=0.09159 | fraction_boot_delta_gt_0=0.8255 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.3989 | delta_A_minus_B=0.1478 | delta_CI95_low=0.07344 | delta_CI95_high=0.211 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.4035 | delta_A_minus_B=0.1432 | delta_CI95_low=0.08235 | delta_CI95_high=0.2025 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=ARCE_HS2 | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.2489 | delta_A_minus_B=0.2978 | delta_CI95_low=0.2398 | delta_CI95_high=0.3539 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS3 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.4035 | micro_F1_B=0.582 | delta_A_minus_B=-0.1785 | delta_CI95_low=-0.2399 | delta_CI95_high=-0.1167 | fraction_boot_delta_gt_0=0 | split=test
+
+==========================================================================================
+FOLDER: C:\Users\supri\Desktop\obstructive_a\normal_vs_arce_final_results\ARCE_HS6
+scorecard modified: 2026-10-25 14:02
+run_settings: swept=False sha=0a4ec0ce639b hs_min_fragment=0.8 min_snr=6.0
+  settings: {'rescue': True, 'rescue_snr_db': 3.0, 'rescue_min_region_sec': 1.2, 'ext_max_sec': 2.0, 'ext_drop_db': 14.0, 'ext_end_extra_sec': 0.0, 'pm_scale': 1.2, 'anchor_min': 2, 'gap_fill': 1.5, 'period_mode': 'acf', 'period_scale': 1.1, 'edge_snap_sec': 2.0, 'cand_mode': 'starts'}
+TEST SCORECARD:
+  algorithm=ARCE_frozen | F1@0.3=0.4251 | F1@0.5=0.1798 | prec@0.5=0.2764 | recall@0.5=0.1332 | segs_per_cycle=0.482 | count_MAE=4.121 | within_1_cycle_%=32.14 | med|start_err|s=0.2451 | med|end_err|s=0.9167
+  algorithm=ARCE_HS2 | F1@0.3=0.5404 | F1@0.5=0.2489 | prec@0.5=0.2869 | recall@0.5=0.2198 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.907
+  algorithm=ARCE_HS3_rescue | F1@0.3=0.6318 | F1@0.5=0.3106 | prec@0.5=0.3182 | recall@0.5=0.3034 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.2745 | med|end_err|s=0.8255
+  algorithm=ARCE_HS3_extend | F1@0.3=0.6606 | F1@0.5=0.3531 | prec@0.5=0.407 | recall@0.5=0.3118 | segs_per_cycle=0.7661 | count_MAE=2.368 | within_1_cycle_%=49.33 | med|start_err|s=0.2505 | med|end_err|s=0.841
+  algorithm=ARCE_HS3 | F1@0.3=0.725 | F1@0.5=0.4035 | prec@0.5=0.4133 | recall@0.5=0.3941 | segs_per_cycle=0.9537 | count_MAE=2.161 | within_1_cycle_%=47.1 | med|start_err|s=0.284 | med|end_err|s=0.763
+  algorithm=ARCE_valley_final | F1@0.3=0.4246 | F1@0.5=0.1896 | prec@0.5=0.1265 | recall@0.5=0.3781 | segs_per_cycle=2.988 | count_MAE=13.79 | within_1_cycle_%=0 | med|start_err|s=0.7124 | med|end_err|s=0.3291
+  algorithm=Fixed_window_reference | F1@0.3=0.4917 | F1@0.5=0.3989 | prec@0.5=0.2667 | recall@0.5=0.7915 | segs_per_cycle=2.968 | count_MAE=13.65 | within_1_cycle_%=0.6696 | med|start_err|s=0.384 | med|end_err|s=0.593
+  algorithm=Fixed_tuned_constrained | F1@0.3=0.8248 | F1@0.5=0.582 | prec@0.5=0.5603 | recall@0.5=0.6055 | segs_per_cycle=1.081 | count_MAE=2.19 | within_1_cycle_%=39.96 | med|start_err|s=0.649 | med|end_err|s=0.654
+  algorithm=Fixed_tuned_free | F1@0.3=0.774 | F1@0.5=0.6376 | prec@0.5=0.5471 | recall@0.5=0.7638 | segs_per_cycle=1.396 | count_MAE=3.498 | within_1_cycle_%=18.53 | med|start_err|s=0.587 | med|end_err|s=0.549
+  algorithm=Fixed_period_matched | F1@0.3=0.7673 | F1@0.5=0.5159 | prec@0.5=0.5006 | recall@0.5=0.5322 | segs_per_cycle=1.063 | count_MAE=2.46 | within_1_cycle_%=61.61 | med|start_err|s=0.693 | med|end_err|s=0.693
+  algorithm=ARCE_HS5 | F1@0.3=0.7748 | F1@0.5=0.5467 | prec@0.5=0.5631 | recall@0.5=0.5312 | segs_per_cycle=0.9434 | count_MAE=2.393 | within_1_cycle_%=41.29 | med|start_err|s=0.6671 | med|end_err|s=0.7007
+  algorithm=ARCE_HS6 | F1@0.3=0.7065 | F1@0.5=0.486 | prec@0.5=0.5455 | recall@0.5=0.4382 | segs_per_cycle=0.8034 | count_MAE=2.922 | within_1_cycle_%=48.44 | med|start_err|s=0.6619 | med|end_err|s=0.702
+BOOTSTRAP (test split):
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.8248 | delta_A_minus_B=-0.1183 | delta_CI95_low=-0.173 | delta_CI95_high=-0.06279 | fraction_boot_delta_gt_0=0.0005 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.774 | delta_A_minus_B=-0.06749 | delta_CI95_low=-0.1318 | delta_CI95_high=-0.002208 | fraction_boot_delta_gt_0=0.0235 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.7673 | delta_A_minus_B=-0.0608 | delta_CI95_low=-0.1189 | delta_CI95_high=-0.009679 | fraction_boot_delta_gt_0=0.012 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=ARCE_HS5 | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.7748 | delta_A_minus_B=-0.06832 | delta_CI95_low=-0.1055 | delta_CI95_high=-0.02937 | fraction_boot_delta_gt_0=0.0005 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.725 | delta_A_minus_B=-0.01846 | delta_CI95_low=-0.06137 | delta_CI95_high=0.02528 | fraction_boot_delta_gt_0=0.2115 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.7065 | micro_F1_B=0.4917 | delta_A_minus_B=0.2148 | delta_CI95_low=0.1419 | delta_CI95_high=0.2829 | fraction_boot_delta_gt_0=1 | split=test
+  IoU_threshold=0.3 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.7748 | micro_F1_B=0.8248 | delta_A_minus_B=-0.04997 | delta_CI95_low=-0.0732 | delta_CI95_high=-0.02623 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.582 | delta_A_minus_B=-0.09604 | delta_CI95_low=-0.1535 | delta_CI95_high=-0.03396 | fraction_boot_delta_gt_0=0.001 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_tuned_free | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.6376 | delta_A_minus_B=-0.1516 | delta_CI95_low=-0.2106 | delta_CI95_high=-0.09031 | fraction_boot_delta_gt_0=0 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_period_matched | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.5159 | delta_A_minus_B=-0.02991 | delta_CI95_low=-0.08389 | delta_CI95_high=0.02547 | fraction_boot_delta_gt_0=0.1325 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=ARCE_HS5 | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.5467 | delta_A_minus_B=-0.06069 | delta_CI95_low=-0.1065 | delta_CI95_high=-0.01216 | fraction_boot_delta_gt_0=0.008 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=ARCE_HS3 | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.4035 | delta_A_minus_B=0.0825 | delta_CI95_low=0.006661 | delta_CI95_high=0.1612 | fraction_boot_delta_gt_0=0.982 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS6 | algorithm_B=Fixed_window_reference | patients=66 | n_boot=2000 | micro_F1_A=0.486 | micro_F1_B=0.3989 | delta_A_minus_B=0.08706 | delta_CI95_low=0.007292 | delta_CI95_high=0.1646 | fraction_boot_delta_gt_0=0.983 | split=test
+  IoU_threshold=0.5 | algorithm_A=ARCE_HS5 | algorithm_B=Fixed_tuned_constrained | patients=66 | n_boot=2000 | micro_F1_A=0.5467 | micro_F1_B=0.582 | delta_A_minus_B=-0.03534 | delta_CI95_low=-0.06376 | delta_CI95_high=-0.006192 | fraction_boot_delta_gt_0=0.0085 | split=test

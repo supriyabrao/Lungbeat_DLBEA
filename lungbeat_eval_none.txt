@@ -1,0 +1,34 @@
+using LungBeat module: C:\Users\supri\Desktop\obstructive_a\LungBeat_DLBEA\lbeat_engine.py
+loaded 919 cached recordings from lb_cache_none.pkl
+
+=== SEGMENTATION vs annotated respiratory cycles ===
+recordings: 919, annotated cycles: 6892, LungBeat breaths: 6099 (5618 snapped to envelope valleys, rest from tracker phase)
+LungBeat breath onset  -> annotated cycle start: median   733 ms | within 0.3 s   34% | within 0.5 s   42%
+LungBeat insp->exp point -> annotated cycle start: median   850 ms | within 0.3 s   32% | within 0.5 s   38%
+LungBeat any boundary    -> annotated cycle start: median   170 ms | within 0.3 s   64% | within 0.5 s   76%
+NULL (random shift)  onset   -> annotated cycle start: median   885 ms | within 0.3 s   18% | within 0.5 s   30%
+NULL (random shift)  any bnd -> annotated cycle start: median   414 ms | within 0.3 s   38% | within 0.5 s   59%
+
+PER-RECORDING ORIENTATION CHECK (median error < 0.35 s counts as aligned):
+  aligned via breath onset only:          26% of recordings
+  aligned via insp->exp point only:       23% of recordings
+  aligned via both (short cycles):         1% of recordings
+  aligned via neither:                    50% of recordings
+  (if the first two are both large, the tracker locks onto opposite phases in different recordings)
+
+annotated cycles >=50% covered by a LungBeat breath: 96%
+Fixed 2 s windows: median boundary->cycle-start   479 ms | within 0.3 s   33% | annotated cycles cut by a boundary   89%
+Fixed 5 s windows: median boundary->cycle-start  1219 ms | within 0.3 s   15% | annotated cycles cut by a boundary   44%
+Fixed 8 s windows: median boundary->cycle-start  1810 ms | within 0.3 s   12% | annotated cycles cut by a boundary   29%
+
+=== CLASSIFICATION (4 classes, patient-wise 5-fold CV, same Random Forest) ===
+method                           segments     Se     Sp ICBHI score
+Fixed 2 s                            9646  0.197  0.825       0.511
+Fixed 5 s                            3880  0.228  0.683       0.455
+Fixed 8 s                            2009  0.273  0.624       0.449
+LungBeat segs + generic feats        6022  0.203  0.812       0.508
+LungBeat full (phase-aware)          6022  0.197  0.813       0.505
+Annotated cycles (oracle)            6891  0.162  0.879       0.520
+
+Note: fixed windows and LungBeat breaths are scored against the same expert labels
+(a segment is abnormal if it overlaps an abnormal annotated cycle by >= 0.2 s).
