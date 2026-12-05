@@ -141,7 +141,7 @@ If you use this code, patient splits, or evaluation scripts in your research, pl
   author  = {Rao, Supriya B and D'Souza, Sonia Maria},
   journal = {Submitted to MDPI},
   year    = {2026},
-  doi     = {PENDING_ZENODO_OR_JOURNAL_DOI}
+  doi     = {[![DOI](https://zenodo.org/badge/github/1484455544.svg)](https://doi.org/10.5281/zenodo.24860307)}
 }
 ```
 
