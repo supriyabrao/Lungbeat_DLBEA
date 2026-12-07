@@ -28,35 +28,68 @@ Automated respiratory sound analysis relies on partitioning continuous auscultat
 ---
 
 ## Repository Structure
+## Repository Structure
+
+All scripts, manifests, and saved evaluation outputs are stored in the repository root and organized below by evaluation track:
 
 ```text
-.
-├── code/
-│   ├── arce_ha_experiment.py          # Base preprocessing, frozen ARCE, ARCE-HA, valley detector
-│   ├── arce_hs_experiment.py          # Period-aware valley splitting (ARCE-HS)
-│   ├── arce_hs2_experiment.py         # Relative-SNR gate (ARCE-HS2)
-│   ├── arce_hs3_experiment.py         # Gap rescue + boundary extension (ARCE-HS3)
-│   ├── arce_hs_final_improved.py      # 5-fold patient-grouped CV protocol (ARCE-HS-final)
-│   ├── ARCE_FINAL_EVALUATION.py       # Greedy one-to-one IoU matching and bootstrap evaluation
-│   ├── lbeat_engine.py                # Phase-locked Lung Beat tracker (ICBHI engine)
-│   ├── lbeat_icbhi_eval.py            # ICBHI coverage, boundary alignment, and shifted-null evaluation
-│   ├── lbeat_icbhi_debug.py           # 30-recording respiratory-rate debug check
-│   ├── qcast_final_v1.py              # Q-CAST v1.0 model, training, validation calibration, and test eval
-│   ├── ai_hybrid.py                   # 8-seed patient-grouped 5-class pooling & bootstrap comparison
-│   └── dass.py                        # DASS inner-CV selection, window feature extraction, and utilities
-├── splits/
-│   ├── icbhi_dev_test_split.csv       # Patient-level dev/test split used in ARCE-HS experiments
-│   ├── split_manifest.csv             # Disjoint 75/16/16 patient split for Q-CAST v1.0 (seed 7301)
-│   └── five_class_folds.csv           # 205-group patient-wise 5-fold assignments (seeds 0–7)
-├── results/
-│   ├── scorecard_test.csv             # Held-out test metrics (ARCE-HS3)
-│   ├── bootstrap_comparison.csv       # 2,000-replicate patient-cluster bootstrap CIs
-│   ├── run_settings.json              # Selected sweep hyperparameters and script hashes
-│   ├── benchmark_summary.json         # Q-CAST v1.0 validation and test summary
-│   ├── training_history.csv           # Q-CAST v1.0 15-epoch training/validation curves
-│   ├── test_recording_metrics.csv     # Per-recording Q-CAST v1.0 vs. fixed-window counts
-│   └── oof_predictions_seed0.csv      # Out-of-fold predictions for AI-Hybrid
-└── README.md
+Lungbeat_DLBEA/
+├── Documentation & Manifests
+│   ├── README.md                          # Main repository overview
+│   ├── README_QCAST_FINAL.md              # Q-CAST v1.0 documentation
+│   ├── QCAST_FINAL_RESEARCH_NOTE.md       # Q-CAST research & protocol notes
+│   ├── all_manifests.zip                  # Archived split & manifest files
+│   ├── code_inventory.txt                 # Script inventory
+│   └── full_project_code_inventory.csv    # Full project file inventory
+│
+├── 1. Third-Party Baseline (Ellis 2007 DP on ICBHI)
+│   ├── eval_ellis_dp_icbhi.py             # librosa DP tracker + dev tuning + patient bootstrap
+│   ├── ellis_dp_icbhi_summary.json        # Test-split summary & 95% CIs vs. Fixed 2 s / 1 s
+│   └── ellis_dp_icbhi_test_per_recording.csv
+│
+├── 2. ARCE & ARCE-HS Family (ICBHI Cycle Detection)
+│   ├── ARCE.py, arce1.py, NORMAL_ARCE.PY  # Base ARCE implementations
+│   ├── arce_ha_experiment.py              # ARCE-HA multi-feature hysteresis
+│   ├── arce_hs_experiment.py              # ARCE-HS (period-aware valley splitting)
+│   ├── arce_hs2_experiment.py … arce_hs6_experiment.py
+│   ├── arce_hs_final.py, arce_hs_final_improved.py
+│   ├── arce_fair_eval.py                  # Development-tuned fixed baselines & fair comparison
+│   ├── hs3_sweep_report.txt               # First HS3 development sweep (Table 3)
+│   ├── hs3_sweep2_report.txt              # Second HS3 development sweep (Table 5)
+│   ├── hs_summary.txt                     # Summary across HS3–HS6 & tuned fixed baselines
+│   ├── candidate_*.py, crcs*.py, nms.py   # CLBM/CRCS candidate scoring & NMS utilities
+│   └── arce_ha_manual_audit_sampler.py    # Manual audit clip sampler
+│
+├── 3. Lung Beat (Phase-Locked Breath-Cycle Tracking)
+│   ├── lbeat_engine.py                    # Core phase-locked loop tracker (Table A4)
+│   ├── lbeat_icbhi_eval.py                # ICBHI coverage, boundary & null-model evaluation
+│   ├── lbeat_icbhi_debug.py               # 30-recording respiratory-rate debug check
+│   ├── lbeat_diagnosis_test.py            # Patient-level obstructive AUC & device controls
+│   ├── lungbeat_core.py, lungbeat_eval.py # Core & evaluation utilities
+│   └── lungbeat_eval_{none,phase,all}.txt # Saved denoising ablation logs
+│
+├── 4. NAALSS (Noise-Aware Adaptive Activity Proposals)
+│   ├── naalss.py                          # Base NAALSS prototype
+│   ├── naalss_v2_adaptive.py … naalss_v7_final.py
+│   ├── naalss_asthma_v2*.py               # Runs on the 1,211-recording five-class collection
+│   └── naalss_v7_audio_integrity_audit*.py# Signal-quality & audio-integrity audits
+│
+├── 5. AI-Hybrid & Five-Class Classification Probe
+│   ├── ai_hybrid.py                       # 8-seed group-wise CV (Fixed 1 s, dense_stats, BoAW, Hybrid, REINFORCE)
+│   ├── dass.py                            # Weak-label DASS window selection
+│   ├── _runner_4khz.py                    # 4-kHz resampling sensitivity check
+│   ├── ai_hybrid_4khz_log.txt             # Saved 4-kHz re-run log
+│   └── check_confound.py, leakage.py      # Metadata/sample-rate confounding & leakage checks
+│
+├── 6. Q-CAST (Quality-Conditioned Deep Cycle Detector)
+│   ├── qcast_final_v1.py                  # Q-CAST v1.0 training, calibration & held-out evaluation
+│   └── qcast_train.py, qcast_train_v02_stable.py
+│
+└── 7. Auxiliary Pipelines, Models & Unit Tests
+    ├── train_dlbea.py, best_dlbea.pth     # DLBEA training & checkpoint
+    ├── build_*_fusion*.py, run_*_fusion.py# Multi-branch fusion experiments
+    ├── signal_processing.py, split_dataset.py, icbhi_eval.py
+    └── test_*.py                          # Unit & diagnostic test scripts
 ```
 
 ---
